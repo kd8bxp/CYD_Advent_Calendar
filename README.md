@@ -1,7 +1,7 @@
 
 # ESP32 CYD Advent Calendar & Digital Clock
 
-A festive desktop Advent calendar and NTP-synchronized 12-hour digital clock built for the **2.8" ESP32 Cheap Yellow Display (`ESP32-2432S028`)**—compatible with both the original single-USB (ILI9341) and newer dual-USB (ST7789 / color-inverted) board revisions.
+A festive desktop Advent calendar and NTP-synchronized 12-hour digital clock built for the **2.8" ESP32 Cheap Yellow Display (`ESP32-2432S028`)**—compatible dual-USB (ST7789 / color-inverted) board revisions.
 
 ## Features
 * **Automatic Daily Surprise:** Syncs the current date via NTP over Wi-Fi and automatically displays a new holiday picture (`01.jpg` through `25.jpg`) from the microSD card each day of December.
@@ -10,7 +10,7 @@ A festive desktop Advent calendar and NTP-synchronized 12-hour digital clock bui
 * **One-Touch Display Inversion Fix:** Supports both standard and color-inverted CYD panels without recompiling—hold the top clock bar for 1.5 seconds (or press the physical `BOOT` button) to toggle color inversion. Your setting is saved permanently in NVS flash.
 
 ## Hardware Required
-* **ESP32-2432S028 (2.8" CYD)** — 320×240 TFT with XPT2046 resistive touch (1-USB or 2-USB variant)
+* **ESP32-2432S028 (2.8" CYD)** — 320×240 TFT with XPT2046 resistive touch (1-USB (unverified) or 2-USB variant)
 * **MicroSD Card** — Formatted as **FAT32** (32 GB or smaller recommended)
 
 ## Quick Start (PlatformIO)
@@ -59,8 +59,8 @@ Open the project folder in **VS Code + PlatformIO** and click **Upload** (or run
 ## Project Structure
 * `platformio.ini` — PlatformIO configuration and self-contained `TFT_eSPI` pin/driver flags
 * `src/main.cpp` — Main ESP32 firmware (NTP clock, SD JPEG rendering, touch UI, NVS settings)
-* `sd_card/` — Pre-formatted `320×192` baseline JPEGs (`01.jpg` – `25.jpg`) ready for the microSD root
-* `prep_advent_images.py` — Optional Python batch-resize and manifest generator script
+* `images/sd_card/` — Pre-formatted `320×192` baseline JPEGs (`01.jpg` – `25.jpg`) ready for the microSD root
+* `images/prep_advent_images.py` — Optional Python batch-resize and manifest generator script
 * `IMAGES.md` — Source URLs and Public Domain / CC0 status for every image
 
 ## License
